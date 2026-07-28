@@ -1,9 +1,8 @@
-FROM node:18-alpine
-WORKDIR /app
-COPY package*.json ./
-RUN npm install
-COPY . .
-RUN npm run build
-RUN npm install -g serve
-EXPOSE 3000
-CMD ["serve", "-s", "build", "-l", "3000"]
+from node:latest
+run mkdir /simha
+copy package*.json /simha
+workdir /simha
+run npm install
+copy . .
+expose 3000
+entrypoint ["npm","start"]
